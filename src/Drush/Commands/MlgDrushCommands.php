@@ -28,6 +28,7 @@ final class MlgDrushCommands extends DrushCommands {
 		// Get master module list from the custom block on the site
 		$block_label = 'Module list';
     $module_list_array = \module_list_generator_block_content_to_array($block_label);
+    $message = '';
     
     if (!$module_list_array) {
     	$message = "Sorry, there are no modules in the list, or the custom block could not be found.";
@@ -44,13 +45,19 @@ final class MlgDrushCommands extends DrushCommands {
 			}
 
 			// get enabled modules
-			$enabled_modules = \Drupal::moduleHandler()->getModuleList();
+			$enabled_modules = \Drupal::moduleHandler()->getModuleList();			
 			$module_machine_names = array_keys($enabled_modules);
+			
+			// get installed themes
+			$installed_themes = \Drupal::service('extension.list.theme')->getAllInstalledInfo();
+			$theme_machine_names = array_keys($installed_themes);
+			
+			$module_and_theme_machine_names = array_merge($module_machine_names, $theme_machine_names);
 		
 			// loop through the updated list to mark yes on ones that are enabled
 			$final_list = [];
 			foreach ($computed_list as $key=>$value) {
-				if (in_array($key, $module_machine_names)) {
+				if (in_array($key, $module_and_theme_machine_names)) {
 					$final_list[$key] = 'Y';
 				} else {
 					// can't rely only on composer list because submodules do not appear there
