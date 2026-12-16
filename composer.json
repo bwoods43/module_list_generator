@@ -1,0 +1,9 @@
+{
+  "name": "bwoods43/module_list_generator",
+  "description": "With a supplied module list in a custom block, this module uses a drush command to provide install info about modules.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "drupal/core": "^10 || ^11"
+  }
+}
